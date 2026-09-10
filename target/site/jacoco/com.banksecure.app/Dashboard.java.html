@@ -1,134 +1,136 @@
 <?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="pt"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Dashboard.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">banksecure</a> &gt; <a href="index.source.html" class="el_package">com.banksecure.app</a> &gt; <span class="el_source">Dashboard.java</span></div><h1>Dashboard.java</h1><pre class="source lang-java linenums">package com.banksecure.app;
 
 import com.banksecure.domain.Apolice;
+import com.banksecure.domain.Funcionario;
+import com.banksecure.domain.Seguro;
 import com.banksecure.infra.DAO.ApoliceDAO;
 import com.banksecure.infra.DAO.ClienteDAO;
 import com.banksecure.infra.DAO.FuncionarioDAO;
 import com.banksecure.infra.DAO.SeguroDAO;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-<span class="nc" id="L12">public class Dashboard {</span>
+<span class="nc" id="L16">public class Dashboard {</span>
 
-    private int qtdApolicesVida;
-    private int qtdApolicesAuto;
-    private int qtdApolicesResid;
-    private int qtdFuncionario1;
-    private int qtdFuncionario2;
-    private BigDecimal valorTotalVida;
-    private BigDecimal valorTotalAuto;
-    private BigDecimal valorTotalResid;
+<span class="nc" id="L18">    private Map&lt;Integer, Integer&gt; qtdApolicesPorSeguro = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L19">    private Map&lt;Integer, BigDecimal&gt; valorTotalPorSeguro = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L20">    private Map&lt;Integer, Integer&gt; qtdApolicesPorFuncionario = new HashMap&lt;&gt;();</span>
+<span class="nc" id="L21">    private Map&lt;Integer, BigDecimal&gt; valorTotalPorFuncionario = new HashMap&lt;&gt;();</span>
 
-<span class="nc" id="L23">    public int getQtdApolicesVida() {return qtdApolicesVida;}</span>
-<span class="nc" id="L24">    public int getQtdApolicesAuto() {return qtdApolicesAuto;}</span>
-<span class="nc" id="L25">    public int getQtdApolicesResid() {return qtdApolicesResid;}</span>
-<span class="nc" id="L26">    public BigDecimal getValorTotalVida() {return valorTotalVida;}</span>
-<span class="nc" id="L27">    public BigDecimal getValorTotalAuto() {return valorTotalAuto;}</span>
-<span class="nc" id="L28">    public BigDecimal getValorTotalResid() {return valorTotalResid;}</span>
-<span class="nc" id="L29">    public int getQtdFuncionario1() {return qtdFuncionario1;}</span>
-<span class="nc" id="L30">    public int getQtdFuncionario2() {return qtdFuncionario2;}</span>
+<span class="nc" id="L23">    public Map&lt;Integer, Integer&gt; getQtdApolicesPorSeguro() {return qtdApolicesPorSeguro;}</span>
+<span class="nc" id="L24">    public Map&lt;Integer, BigDecimal&gt; getValorTotalPorSeguro() {return valorTotalPorSeguro;}</span>
+<span class="nc" id="L25">    public Map&lt;Integer, Integer&gt; getQtdApolicesPorFuncionario() {return qtdApolicesPorFuncionario;}</span>
+<span class="nc" id="L26">    public Map&lt;Integer, BigDecimal&gt; getValorTotalPorFuncionario() {return valorTotalPorFuncionario;}</span>
 
-    public void inicializarBanco() {
-<span class="nc" id="L33">        ClienteDAO clienteDAO = new ClienteDAO();</span>
-<span class="nc" id="L34">        clienteDAO.iniciaTabela();</span>
+    public void inicializaBanco() {
+<span class="nc" id="L29">        ClienteDAO clienteDAO = new ClienteDAO();</span>
+<span class="nc" id="L30">        clienteDAO.iniciaTabela();</span>
 
-<span class="nc" id="L36">        FuncionarioDAO funcionarioDAO = new FuncionarioDAO();</span>
-<span class="nc" id="L37">        funcionarioDAO.inicializaTabelas();</span>
+<span class="nc" id="L32">        FuncionarioDAO funcionarioDAO = new FuncionarioDAO();</span>
+<span class="nc" id="L33">        funcionarioDAO.inicializaTabelas();</span>
 
-<span class="nc" id="L39">        SeguroDAO seguroDAO = new SeguroDAO();</span>
-<span class="nc" id="L40">        seguroDAO.iniciaTabelas();</span>
+<span class="nc" id="L35">        SeguroDAO seguroDAO = new SeguroDAO();</span>
+<span class="nc" id="L36">        seguroDAO.iniciaTabelas();</span>
 
-<span class="nc" id="L42">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
-<span class="nc bnc" id="L43" title="All 2 branches missed.">        if (apoliceDAO.getAll().isEmpty()) {</span>
-<span class="nc" id="L44">            apoliceDAO.popularRegistro();</span>
+<span class="nc" id="L38">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
+<span class="nc bnc" id="L39" title="All 2 branches missed.">        if (apoliceDAO.getAll().isEmpty()) {</span>
+<span class="nc" id="L40">            apoliceDAO.popularRegistro();</span>
         }
-<span class="nc" id="L46">    }</span>
+<span class="nc" id="L42">    }</span>
 
     public void exibirDashSeguros() {
-<span class="nc" id="L49">        qtdApolicesVida = 0;</span>
-<span class="nc" id="L50">        qtdApolicesAuto = 0;</span>
-<span class="nc" id="L51">        qtdApolicesResid = 0;</span>
-<span class="nc" id="L52">        valorTotalVida = BigDecimal.ZERO;</span>
-<span class="nc" id="L53">        valorTotalResid = BigDecimal.ZERO;</span>
-<span class="nc" id="L54">        valorTotalAuto = BigDecimal.ZERO;</span>
+<span class="nc" id="L45">        qtdApolicesPorSeguro.clear();</span>
+<span class="nc" id="L46">        valorTotalPorSeguro.clear();</span>
+<span class="nc" id="L47">        inicializaBanco();</span>
+<span class="nc" id="L48">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
+<span class="nc" id="L49">        List&lt;Apolice&gt; apolicesVendidas = apoliceDAO.getAll();</span>
 
-<span class="nc" id="L56">        inicializarBanco();</span>
+<span class="nc bnc" id="L51" title="All 2 branches missed.">        for (Apolice apolice : apolicesVendidas) {</span>
+<span class="nc" id="L52">            int seguroId = apolice.getSeguro_id().intValue();</span>
 
-<span class="nc" id="L58">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
-<span class="nc" id="L59">        List&lt;Apolice&gt; apolicesVendidas = apoliceDAO.getAll();</span>
+<span class="nc" id="L54">            qtdApolicesPorSeguro.put(seguroId, qtdApolicesPorSeguro.getOrDefault(seguroId, 0) + 1);</span>
+<span class="nc" id="L55">            BigDecimal valorAtual = valorTotalPorSeguro</span>
+<span class="nc" id="L56">                    .getOrDefault(seguroId, BigDecimal.ZERO);</span>
 
+<span class="nc" id="L58">            valorTotalPorSeguro.put(</span>
+<span class="nc" id="L59">                    seguroId,</span>
+<span class="nc" id="L60">                    valorAtual.add(apolice.getValorFinal())</span>
+            );
 
-<span class="nc bnc" id="L62" title="All 2 branches missed.">        for (Apolice apolice : apolicesVendidas) {</span>
-<span class="nc bnc" id="L63" title="All 4 branches missed.">            switch (apolice.getSeguro_id().intValue()) {</span>
-<span class="nc" id="L64">                case 1 -&gt; { qtdApolicesVida++; valorTotalVida = valorTotalVida.add(apolice.getValorFinal()); }</span>
-<span class="nc" id="L65">                case 2 -&gt; { qtdApolicesResid++; valorTotalResid = valorTotalResid.add(apolice.getValorFinal()); }</span>
-<span class="nc" id="L66">                case 3 -&gt; { qtdApolicesAuto++; valorTotalAuto = valorTotalAuto.add(apolice.getValorFinal()); }</span>
-            }
-<span class="nc" id="L68">        }</span>
+<span class="nc" id="L63">        }</span>
 
-<span class="nc" id="L70">        System.out.println(&quot;\n======================== Vendas por Seguro =========================&quot;);</span>
-<span class="nc" id="L71">        System.out.printf(&quot;Tipo: Vida        | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, qtdApolicesVida, valorTotalVida);</span>
-<span class="nc" id="L72">        System.out.printf(&quot;Tipo: Residencial | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, qtdApolicesResid, valorTotalResid);</span>
-<span class="nc" id="L73">        System.out.printf(&quot;Tipo: Automovel   | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, qtdApolicesAuto, valorTotalAuto);</span>
-<span class="nc" id="L74">    }</span>
+<span class="nc" id="L65">        SeguroDAO seguroDAO= new SeguroDAO();</span>
+<span class="nc" id="L66">        System.out.println(&quot;\n=========================== vendas por Seguro ===========================&quot;);</span>
+<span class="nc bnc" id="L67" title="All 2 branches missed.">        for (Map.Entry&lt;Integer, Integer&gt; entry : qtdApolicesPorSeguro.entrySet()) {</span>
+<span class="nc" id="L68">            int seguroId = entry.getKey();</span>
+<span class="nc" id="L69">            int qtd = entry.getValue();</span>
+<span class="nc" id="L70">            BigDecimal valorTotal = valorTotalPorSeguro.get(seguroId);</span>
+<span class="nc" id="L71">            String nomeSeguro = seguroDAO.getNomeById(seguroId);</span>
+<span class="nc" id="L72">            System.out.printf(&quot;Tipo: %s  | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, nomeSeguro, qtd, valorTotal.doubleValue());</span>
 
-    public void exibirDashFuncionarios(){
-<span class="nc" id="L77">        qtdFuncionario1 = 0;</span>
-<span class="nc" id="L78">        qtdFuncionario2 = 0;</span>
-<span class="nc" id="L79">        BigDecimal totalFuncionario1 = BigDecimal.ZERO;</span>
-<span class="nc" id="L80">        BigDecimal totalFuncionario2 = BigDecimal.ZERO;</span>
+<span class="nc" id="L74">        }</span>
+<span class="nc" id="L75">    }</span>
 
-<span class="nc" id="L82">        inicializarBanco();</span>
+    public void exibirDashFuncionario() {
+<span class="nc" id="L78">        qtdApolicesPorFuncionario.clear();</span>
+<span class="nc" id="L79">        valorTotalPorFuncionario.clear();</span>
+<span class="nc" id="L80">        inicializaBanco();</span>
+<span class="nc" id="L81">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
+<span class="nc" id="L82">        List&lt;Apolice&gt; apolicesVendidas = apoliceDAO.getAll();</span>
 
-<span class="nc" id="L84">        ApoliceDAO apoliceDAO = new ApoliceDAO();</span>
-<span class="nc" id="L85">        List&lt;Apolice&gt; apolicesVendidas = apoliceDAO.getAll();</span>
+<span class="nc bnc" id="L84" title="All 2 branches missed.">        for (Apolice apolice : apolicesVendidas) {</span>
+<span class="nc" id="L85">            int funcionarioId = apolice.getFuncionario_id().intValue();</span>
+<span class="nc" id="L86">            qtdApolicesPorFuncionario.put(funcionarioId, qtdApolicesPorFuncionario.getOrDefault(funcionarioId, 0) + 1);</span>
+<span class="nc" id="L87">            valorTotalPorFuncionario.put(funcionarioId, valorTotalPorFuncionario.getOrDefault(funcionarioId, BigDecimal.ZERO).add(apolice.getValorFinal()));</span>
+<span class="nc" id="L88">        }</span>
 
-<span class="nc bnc" id="L87" title="All 2 branches missed.">        for (Apolice apolice : apolicesVendidas) {</span>
-<span class="nc bnc" id="L88" title="All 3 branches missed.">            switch (apolice.getFuncionario_id().intValue()) {</span>
-<span class="nc" id="L89">                case 1 -&gt; {qtdFuncionario1++;totalFuncionario1 = totalFuncionario1.add(apolice.getValorFinal());}</span>
-<span class="nc" id="L90">                case 2 -&gt; {qtdFuncionario2++;totalFuncionario2 = totalFuncionario2.add(apolice.getValorFinal());}</span>
-            }
-<span class="nc" id="L92">        }</span>
-
-<span class="nc" id="L94">        System.out.println(&quot;\n====================== Vendas por Funcionario ======================&quot;);</span>
-<span class="nc" id="L95">        System.out.printf(&quot;Func(diflale)  | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, qtdFuncionario1, totalFuncionario1);</span>
-<span class="nc" id="L96">        System.out.printf(&quot;Func(jejairoy) | Apolices: %d | Total Arrecadado: R$ %.2f%n&quot;, qtdFuncionario2, totalFuncionario2);</span>
-<span class="nc" id="L97">    }</span>
+<span class="nc" id="L90">        FuncionarioDAO funcionarioDAO = new FuncionarioDAO();</span>
+<span class="nc" id="L91">        System.out.println(&quot;\n======================== Vendas por Funcionário =========================&quot;);</span>
+<span class="nc bnc" id="L92" title="All 2 branches missed.">        for (Map.Entry&lt;Integer, Integer&gt; entry : qtdApolicesPorFuncionario.entrySet()) {</span>
+<span class="nc" id="L93">            int funcionarioId = entry.getKey();</span>
+<span class="nc" id="L94">            int qtd = entry.getValue();</span>
+<span class="nc" id="L95">            BigDecimal valorTotal = valorTotalPorFuncionario.get(funcionarioId);</span>
+<span class="nc" id="L96">            String nomeFuncionario = funcionarioDAO.getNomeById(funcionarioId);</span>
+<span class="nc" id="L97">            System.out.printf(&quot;Funcionario(%s)   | Apolices: %d     | Total Arrecadado: R$ %.2f%n&quot;, nomeFuncionario, qtd, valorTotal.doubleValue());</span>
+<span class="nc" id="L98">        }</span>
+<span class="nc" id="L99">    }</span>
 
     public void exibeGraficoDeBarrasSeguros() {
-<span class="nc" id="L100">        int[] valores = {qtdApolicesVida, qtdApolicesResid, qtdApolicesAuto};</span>
-<span class="nc" id="L101">        String[] textos = {&quot;Vid&quot;, &quot;Res&quot;,  &quot;Aut&quot;};</span>
+<span class="nc" id="L102">        SeguroDAO seguroDAO = new SeguroDAO();</span>
+<span class="nc" id="L103">        System.out.println(&quot;\n======================= Gráfico de Barras - Seguros =====================&quot;);</span>
+<span class="nc bnc" id="L104" title="All 2 branches missed.">        for (Map.Entry&lt;Integer, Integer&gt; entry : qtdApolicesPorSeguro.entrySet()) {</span>
+<span class="nc" id="L105">            String nome = seguroDAO.getNomeById(entry.getKey());</span>
+<span class="nc" id="L106">            System.out.print(nome + &quot; | &quot;);</span>
 
-<span class="nc" id="L103">        System.out.println(&quot;\n=================== Grafico de Barras - Seguros ====================&quot;);</span>
-<span class="nc bnc" id="L104" title="All 2 branches missed.">        for (int i = 0; i &lt; valores.length; i++) {</span>
-<span class="nc" id="L105">            System.out.print(textos[i] + &quot; | &quot;);</span>
-<span class="nc bnc" id="L106" title="All 2 branches missed.">            for (int j = 0; j &lt; valores[i]; j++) {</span>
-<span class="nc" id="L107">                System.out.print(&quot;**&quot;);</span>
+<span class="nc bnc" id="L108" title="All 2 branches missed.">            for (int i = 0; i &lt; entry.getValue(); i++) {</span>
+<span class="nc" id="L109">                System.out.print(&quot;*&quot;);</span>
             }
-<span class="nc" id="L109">            System.out.println(&quot; (&quot; + valores[i] + &quot;)&quot;);</span>
-        }
-<span class="nc" id="L111">    }</span>
+<span class="nc" id="L111">            System.out.println(&quot; (&quot; + entry.getValue() + &quot;)&quot;);</span>
+<span class="nc" id="L112">        }</span>
+<span class="nc" id="L113">    }</span>
 
-    public void exibeGraficoDeBarrasFuncionario() {
-<span class="nc" id="L114">        int[] valores = {qtdFuncionario1, qtdFuncionario2};</span>
-<span class="nc" id="L115">        String[] nomes = {&quot;Func(diflale)&quot;, &quot;Func(jejairoy)&quot;};</span>
+    public void exibirGraficoFuncionario() {
+<span class="nc" id="L116">        FuncionarioDAO funcionarioDAO = new FuncionarioDAO();</span>
+<span class="nc" id="L117">        System.out.println(&quot;\n==================== Gráfico de Barras - Funcionários ===================&quot;);</span>
 
-<span class="nc" id="L117">        System.out.println(&quot;\n================ Grafico de Barras - Funcionarios ==================&quot;);</span>
-<span class="nc bnc" id="L118" title="All 2 branches missed.">        for (int i = 0; i &lt; valores.length; i++) {</span>
-<span class="nc" id="L119">            System.out.print(nomes[i] + &quot; | &quot;);</span>
-<span class="nc bnc" id="L120" title="All 2 branches missed.">            for (int j = 0; j &lt; valores[i]; j++) {</span>
-<span class="nc" id="L121">                System.out.print(&quot;**&quot;);</span>
+<span class="nc bnc" id="L119" title="All 2 branches missed.">        for (Map.Entry&lt;Integer, Integer&gt; entry : qtdApolicesPorFuncionario.entrySet()) {</span>
+<span class="nc" id="L120">            String nome = funcionarioDAO.getNomeById(entry.getKey());</span>
+<span class="nc" id="L121">            System.out.print(&quot;Funcionario(&quot; + nome + &quot;) | &quot;);</span>
+<span class="nc bnc" id="L122" title="All 2 branches missed.">            for (int i = 0; i &lt; entry.getValue(); i++) {</span>
+<span class="nc" id="L123">                System.out.print(&quot;*&quot;);</span>
             }
-<span class="nc" id="L123">            System.out.println(&quot; (&quot; + valores[i] + &quot;)&quot;);</span>
-        }
-<span class="nc" id="L125">    }</span>
+<span class="nc" id="L125">            System.out.println(&quot; (&quot; + entry.getValue() + &quot;)&quot;);</span>
+<span class="nc" id="L126">        }</span>
+<span class="nc" id="L127">    }</span>
 
     public void exibirDashboard() {
-<span class="nc" id="L128">        exibirDashSeguros();</span>
-<span class="nc" id="L129">        exibirDashFuncionarios();</span>
-<span class="nc" id="L130">        exibeGraficoDeBarrasSeguros();</span>
-<span class="nc" id="L131">        exibeGraficoDeBarrasFuncionario();</span>
-<span class="nc" id="L132">    }</span>
+<span class="nc" id="L130">        exibirDashSeguros();</span>
+<span class="nc" id="L131">        exibirDashFuncionario();</span>
+<span class="nc" id="L132">        exibeGraficoDeBarrasSeguros();</span>
+<span class="nc" id="L133">        exibirGraficoFuncionario();</span>
+<span class="nc" id="L134">    }</span>
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

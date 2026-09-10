@@ -8,44 +8,44 @@ import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
-<span class="fc" id="L11">public class FuncionarioDAO {</span>
+<span class="nc" id="L11">public class FuncionarioDAO {</span>
 
 
         public void inicializaTabelas () {
-<span class="fc" id="L15">        this.createTable();</span>
-<span class="fc" id="L16">        this.populaRegistros();</span>
-<span class="fc" id="L17">    }</span>
+<span class="nc" id="L15">        this.createTable();</span>
+<span class="nc" id="L16">        this.populaRegistros();</span>
+<span class="nc" id="L17">    }</span>
 
         private void populaRegistros () {
         try {
-<span class="fc" id="L21">            Funcionario funcionario = new Funcionario(1L, &quot;diflale&quot;, &quot;1234&quot;);</span>
-<span class="fc" id="L22">            Funcionario funcionario2 = new Funcionario(2L, &quot;jejairoy&quot;, &quot;4321&quot;);</span>
+<span class="nc" id="L21">            Funcionario funcionario = new Funcionario(1L, &quot;diflale&quot;, &quot;1234&quot;);</span>
+<span class="nc" id="L22">            Funcionario funcionario2 = new Funcionario(2L, &quot;jejairoy&quot;, &quot;4321&quot;);</span>
 
-<span class="fc" id="L24">            this.save(funcionario);</span>
-<span class="fc" id="L25">            this.save(funcionario2);</span>
+<span class="nc" id="L24">            this.save(funcionario);</span>
+<span class="nc" id="L25">            this.save(funcionario2);</span>
 
 <span class="nc" id="L27">        } catch (Exception e) {</span>
 <span class="nc" id="L28">            throw new RuntimeException(e);</span>
-<span class="fc" id="L29">        }</span>
-<span class="fc" id="L30">    }</span>
+<span class="nc" id="L29">        }</span>
+<span class="nc" id="L30">    }</span>
 
         public void createTable () {
         try {
-<span class="fc" id="L34">            String sqlDaTabela = &quot;&quot;&quot;</span>
+<span class="nc" id="L34">            String sqlDaTabela = &quot;&quot;&quot;</span>
                     CREATE TABLE IF NOT EXISTS funcionarios(
                     id INT PRIMARY KEY,
                     usuario VARCHAR(50) NOT NULL,
                     senha VARCHAR(50) NOT NULL
                     );
                         &quot;&quot;&quot;;
-<span class="fc" id="L41">            try (Connection con = new ConnectionFactory().getConnection();</span>
-<span class="fc" id="L42">                 Statement stmt = con.createStatement()) {</span>
-<span class="fc" id="L43">                stmt.execute(sqlDaTabela);</span>
+<span class="nc" id="L41">            try (Connection con = new ConnectionFactory().getConnection();</span>
+<span class="nc" id="L42">                 Statement stmt = con.createStatement()) {</span>
+<span class="nc" id="L43">                stmt.execute(sqlDaTabela);</span>
             }
 <span class="nc" id="L45">        } catch (Exception e) {</span>
 <span class="nc" id="L46">            throw new RuntimeException(e);</span>
-<span class="fc" id="L47">        }</span>
-<span class="fc" id="L48">    }</span>
+<span class="nc" id="L47">        }</span>
+<span class="nc" id="L48">    }</span>
 
         public List&lt;Funcionario&gt; getAll () {
         try {
@@ -70,22 +70,22 @@ import java.util.List;
         }
     }
         public void save (Funcionario funcionario){
-<span class="pc bpc" id="L73" title="1 of 2 branches missed.">        if (funcionario == null) return;</span>
+<span class="nc bnc" id="L73" title="All 2 branches missed.">        if (funcionario == null) return;</span>
         try {
-<span class="fc" id="L75">            String sql = &quot;MERGE INTO funcionarios (id, usuario, senha) KEY(id) VALUES (?, ?, ?)&quot;;</span>
-<span class="fc" id="L76">            try (Connection con = new ConnectionFactory().getConnection();</span>
-<span class="fc" id="L77">                 PreparedStatement pstmt = con.prepareStatement(sql)) {</span>
+<span class="nc" id="L75">            String sql = &quot;MERGE INTO funcionarios (id, usuario, senha) KEY(id) VALUES (?, ?, ?)&quot;;</span>
+<span class="nc" id="L76">            try (Connection con = new ConnectionFactory().getConnection();</span>
+<span class="nc" id="L77">                 PreparedStatement pstmt = con.prepareStatement(sql)) {</span>
 
-<span class="fc" id="L79">                pstmt.setLong(1, funcionario.getId());</span>
-<span class="fc" id="L80">                pstmt.setString(2, funcionario.getUsuario());</span>
-<span class="fc" id="L81">                pstmt.setString(3, funcionario.getSenha());</span>
-<span class="fc" id="L82">                pstmt.executeUpdate();</span>
+<span class="nc" id="L79">                pstmt.setLong(1, funcionario.getId());</span>
+<span class="nc" id="L80">                pstmt.setString(2, funcionario.getUsuario());</span>
+<span class="nc" id="L81">                pstmt.setString(3, funcionario.getSenha());</span>
+<span class="nc" id="L82">                pstmt.executeUpdate();</span>
 
             }
 <span class="nc" id="L85">        } catch (Exception e) {</span>
 <span class="nc" id="L86">            throw new RuntimeException(e);</span>
-<span class="fc" id="L87">        }</span>
-<span class="fc" id="L88">    }</span>
+<span class="nc" id="L87">        }</span>
+<span class="nc" id="L88">    }</span>
         public Funcionario getById (Long funcionarioId){
         try {
 <span class="nc" id="L91">            String sql = &quot;SELECT * FROM funcionarios f WHERE f.id = ?&quot;;</span>
@@ -118,6 +118,22 @@ import java.util.List;
 <span class="nc" id="L118">        } catch (SQLException e) {</span>
 <span class="nc" id="L119">            throw new RuntimeException(e);</span>
         }
+    }
+
+    public String getNomeById(int id) {
+<span class="nc" id="L124">        String sql = &quot;SELECT usuario FROM funcionarios f WHERE f.id = ?&quot;;</span>
+<span class="nc" id="L125">        try(Connection con = new ConnectionFactory().getConnection();</span>
+<span class="nc" id="L126">            PreparedStatement stmt = con.prepareStatement(sql)) {</span>
+<span class="nc" id="L127">            stmt.setInt(1, id);</span>
+<span class="nc" id="L128">            try(ResultSet rs = stmt.executeQuery()){</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">                if(rs.next()){</span>
+<span class="nc" id="L130">                    return rs.getString(&quot;usuario&quot;);</span>
+                }
+<span class="nc bnc" id="L132" title="All 2 branches missed.">            }</span>
+<span class="nc bnc" id="L133" title="All 4 branches missed.">        }catch (Exception e){</span>
+<span class="nc" id="L134">            return String.valueOf(id);</span>
+<span class="nc" id="L135">        }</span>
+<span class="nc" id="L136">        return String.valueOf(id);</span>
     }
 }
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

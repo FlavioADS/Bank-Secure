@@ -1,6 +1,12 @@
+br\com\banksecure\service\CotacaoServiceTest.class
 br\com\banksecure\infra\DAO\ClienteDAOTest.class
 br\com\banksecure\infra\DAO\FuncionarioDAOTest.class
+br\com\banksecure\infra\db\DatabaseCleanerTest.class
 br\com\banksecure\infra\DAO\SeguroDAOTest.class
+br\com\banksecure\service\ClienteServiceTest.class
+br\com\banksecure\service\SeguroServiceTest.class
 br\com\banksecure\domain\SeguroTest.class
 br\com\banksecure\infra\DAO\ApoliceDAOTest.class
+br\com\banksecure\infra\db\ConnectionFactoryTest.class
+br\com\banksecure\service\ApoliceServiceTest.class
 br\com\banksecure\domain\FuncionarioTest.class

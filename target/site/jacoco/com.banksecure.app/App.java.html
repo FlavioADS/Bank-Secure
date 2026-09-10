@@ -91,349 +91,353 @@ import java.util.Scanner;
 <span class="nc" id="L91">                                int opcFunc = 0;</span>
                                 do {
 <span class="nc" id="L93">                                    System.out.println(&quot;\n=====================================================================================&quot;);</span>
-<span class="nc" id="L94">                                    System.out.println(&quot;1 - Cadastrar Cliente&quot;);</span>
-<span class="nc" id="L95">                                    System.out.println(&quot;2 - Registrar Apólices&quot;);</span>
-<span class="nc" id="L96">                                    System.out.println(&quot;3 - Visualizar Cotação&quot;);</span>
-<span class="nc" id="L97">                                    System.out.println(&quot;4 - Dashboard&quot;);</span>
-<span class="nc" id="L98">                                    System.out.println(&quot;5 - Gestão de Sistema&quot;);</span>
-<span class="nc" id="L99">                                    System.out.println(&quot;6 - Listar Apólices&quot;);</span>
-<span class="nc" id="L100">                                    System.out.println(&quot;7 - Listar Clientes&quot;);</span>
-<span class="nc" id="L101">                                    System.out.println(&quot;8 - Renovação Apólices&quot;);</span>
-<span class="nc" id="L102">                                    System.out.println(&quot;9 - Voltar&quot;);</span>
-<span class="nc" id="L103">                                    System.out.println(&quot;\nSelecione a opção desejada&quot;);</span>
+
+<span class="nc" id="L95">                                    System.out.println(&quot;1 - Dashboard&quot;);</span>
+<span class="nc" id="L96">                                    System.out.println(&quot;2 - Gestão de Sistema&quot;);</span>
+<span class="nc" id="L97">                                    System.out.println(&quot;3 - Cadastrar Cliente&quot;);</span>
+<span class="nc" id="L98">                                    System.out.println(&quot;4 - Registrar Apólices&quot;);</span>
+<span class="nc" id="L99">                                    System.out.println(&quot;5 - Renovação Apólices&quot;);</span>
+<span class="nc" id="L100">                                    System.out.println(&quot;6 - Visualizar Cotação&quot;);</span>
+<span class="nc" id="L101">                                    System.out.println(&quot;7 - Listar Apólices&quot;);</span>
+<span class="nc" id="L102">                                    System.out.println(&quot;8 - Listar Clientes&quot;);</span>
+<span class="nc" id="L103">                                    System.out.println(&quot;9 - visualizar seguros&quot;);</span>
+<span class="nc" id="L104">                                    System.out.println(&quot;10 - Voltar&quot;);</span>
+<span class="nc" id="L105">                                    System.out.println(&quot;\nSelecione a opção desejada&quot;);</span>
 
                                     try {
-<span class="nc" id="L106">                                        opcFunc = sc.nextInt();</span>
-<span class="nc" id="L107">                                        sc.nextLine();</span>
-<span class="nc" id="L108">                                    } catch (Exception e) {</span>
-<span class="nc" id="L109">                                        System.out.println(&quot;Opção inválida.&quot;);</span>
-<span class="nc" id="L110">                                        sc.nextLine();</span>
-<span class="nc" id="L111">                                        opcFunc = 0;</span>
-<span class="nc" id="L112">                                    }</span>
+<span class="nc" id="L108">                                        opcFunc = sc.nextInt();</span>
+<span class="nc" id="L109">                                        sc.nextLine();</span>
+<span class="nc" id="L110">                                    } catch (Exception e) {</span>
+<span class="nc" id="L111">                                        System.out.println(&quot;Opção inválida.&quot;);</span>
+<span class="nc" id="L112">                                        sc.nextLine();</span>
+<span class="nc" id="L113">                                        opcFunc = 0;</span>
+<span class="nc" id="L114">                                    }</span>
 
-<span class="nc bnc" id="L114" title="All 9 branches missed.">                                    switch (opcFunc) {</span>
+<span class="nc bnc" id="L116" title="All 10 branches missed.">                                    switch (opcFunc) {</span>
 
                                         case 1:
                                             try {
-<span class="nc" id="L118">                                                System.out.println(&quot;Nome:&quot;);</span>
-<span class="nc" id="L119">                                                String nome = sc.nextLine();</span>
-
-<span class="nc" id="L121">                                                System.out.println(&quot;CPF:&quot;);</span>
-<span class="nc" id="L122">                                                String cpf = sc.next();</span>
-<span class="nc" id="L123">                                                System.out.println(&quot;Data de nascimento (DD-MM-AAAA):&quot;);</span>
-<span class="nc" id="L124">                                                LocalDate dtNasc = LocalDate.parse(sc.next(),</span>
-<span class="nc" id="L125">                                                        DateTimeFormatter.ofPattern(&quot;dd-MM-yyyy&quot;));</span>
-
-<span class="nc" id="L127">                                                cliente.setNome(nome);</span>
-<span class="nc" id="L128">                                                cliente.setCpf(cpf);</span>
-<span class="nc" id="L129">                                                cliente.setDataNascimento(dtNasc);</span>
-<span class="nc" id="L130">                                                clienteDAO.save(cliente);</span>
-
-<span class="nc" id="L132">                                                System.out.println(&quot;Cliente cadastrado com sucesso!&quot;);</span>
-<span class="nc" id="L133">                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L134">                                                System.out.println(e.getMessage());</span>
-<span class="nc" id="L135">                                            } catch (Exception e) {</span>
-<span class="nc" id="L136">                                                System.out.println(&quot;Erro inesperado.&quot;);</span>
-<span class="nc" id="L137">                                            }</span>
-<span class="nc" id="L138">                                            break;</span>
+<span class="nc" id="L120">                                                dashboard.exibirDashboard();</span>
+<span class="nc" id="L121">                                            } catch (Exception e) {</span>
+<span class="nc" id="L122">                                                System.out.println(&quot;Erro no dashboard.&quot;);</span>
+<span class="nc" id="L123">                                            }</span>
+<span class="nc" id="L124">                                            break;</span>
 
                                         case 2:
-                                            try {
-<span class="nc" id="L142">                                                System.out.println(&quot;----Clientes disponiveis----\n&quot;);</span>
-<span class="nc" id="L143">                                                clienteDAO.getAll().forEach(System.out::println);</span>
-
-<span class="nc" id="L145">                                                System.out.println(&quot;ID do cliente: &quot;);</span>
-<span class="nc" id="L146">                                                Long clienteId = sc.nextLong();</span>
-
-<span class="nc" id="L148">                                                System.out.println(&quot;----Seguros disponiveis----\n&quot;);</span>
-<span class="nc" id="L149">                                                seguroDAO.getAll().forEach(System.out::println);</span>
-
-<span class="nc" id="L151">                                                System.out.println(&quot;ID do seguro: &quot;);</span>
-<span class="nc" id="L152">                                                Long seguroId = sc.nextLong();</span>
-
-<span class="nc" id="L154">                                                System.out.println(&quot;----Funcionarios Disponiveis----\n&quot;);</span>
-<span class="nc" id="L155">                                                funcionarioDAO.getAll().forEach(System.out::println);</span>
-
-<span class="nc" id="L157">                                                System.out.println(&quot;ID do funcionario: &quot;);</span>
-<span class="nc" id="L158">                                                Long funcionarioId = sc.nextLong();</span>
-
-<span class="nc" id="L160">                                                DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;dd-MM-yyyy&quot;);</span>
-
-<span class="nc" id="L162">                                                System.out.println(&quot;Data de inicio da apolice (DD-MM-AAAA): &quot;);</span>
-<span class="nc" id="L163">                                                LocalDate dataInicio = LocalDate.parse(sc.next(), formatter);</span>
-
-<span class="nc" id="L165">                                                System.out.println(&quot;Data de fim da apolice (DD-MM-AAAA): &quot;);</span>
-<span class="nc" id="L166">                                                LocalDate dataFim = LocalDate.parse(sc.next(), formatter);</span>
-
-<span class="nc" id="L168">                                                apolice.setCliente_id(clienteId);</span>
-<span class="nc" id="L169">                                                apolice.setFuncionario_id(funcionarioId);</span>
-<span class="nc" id="L170">                                                apolice.setSeguro_id(seguroId);</span>
-<span class="nc" id="L171">                                                apolice.setDataInicio(dataInicio);</span>
-<span class="nc" id="L172">                                                apolice.setDataFim(dataFim);</span>
-
-<span class="nc" id="L174">                                                apoliceService.registrarVenda(seguroId, clienteId, funcionarioId, dataInicio, dataFim);</span>
-
-<span class="nc" id="L176">                                                System.out.println(&quot;Apólice cadastrada com sucesso!&quot;);</span>
-<span class="nc" id="L177">                                                apoliceDAO.getAll().forEach(System.out::println);</span>
-
-<span class="nc" id="L179">                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L180">                                                System.out.println(&quot;Erro ao cadastrar apólice: &quot; + e.getMessage());</span>
-<span class="nc" id="L181">                                            } catch (Exception e) {</span>
-<span class="nc" id="L182">                                                System.out.println(&quot;Erro inesperado. Tente novamente.&quot;);</span>
-<span class="nc" id="L183">                                            }</span>
-<span class="nc" id="L184">                                            break;</span>
-
-
-                                        case 3:
-                                            try {
-                                                do {
-<span class="nc" id="L190">                                                    System.out.println(&quot;Visualização das cotações&quot;);</span>
-
-<span class="nc" id="L192">                                                    System.out.println(&quot;\n---- Seguro de Vida ----&quot;);</span>
-
-<span class="nc" id="L194">                                                    BigDecimal valorBaseVida = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(70));</span>
-
-<span class="nc" id="L196">                                                    BigDecimal vidaSemBonus = valorBaseVida;</span>
-<span class="nc" id="L197">                                                    BigDecimal vidaComBonus = valorBaseVida;</span>
-
-<span class="nc bnc" id="L199" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1950-05-12&quot;))) {</span>
-<span class="nc" id="L200">                                                        vidaComBonus = vidaComBonus.add(BigDecimal.valueOf(100));</span>
-                                                    }
-
-<span class="nc" id="L203">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(vidaSemBonus));</span>
-<span class="nc" id="L204">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(vidaComBonus));</span>
-
-<span class="nc" id="L206">                                                    System.out.println(&quot;\n---- Seguro Residencial ----&quot;);</span>
-
-<span class="nc" id="L208">                                                    BigDecimal valorBaseResi = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(55));</span>
-
-<span class="nc" id="L210">                                                    BigDecimal resiSemBonus = valorBaseResi;</span>
-<span class="nc" id="L211">                                                    BigDecimal resiComBonus = valorBaseResi;</span>
-
-<span class="nc bnc" id="L213" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1955-05-11&quot;))) {</span>
-<span class="nc" id="L214">                                                        resiComBonus = resiComBonus.add(BigDecimal.valueOf(100));</span>
-                                                    }
-
-<span class="nc" id="L217">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(resiSemBonus));</span>
-<span class="nc" id="L218">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(resiComBonus));</span>
-
-
-
-<span class="nc" id="L222">                                                    System.out.println(&quot;\n---- Seguro de Automóvel ----&quot;);</span>
-
-<span class="nc" id="L224">                                                    BigDecimal valorBaseAuto = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(100));</span>
-
-<span class="nc" id="L226">                                                    BigDecimal autoSemBonus = valorBaseAuto;</span>
-<span class="nc" id="L227">                                                    BigDecimal autoComBonus = valorBaseAuto;</span>
-
-<span class="nc bnc" id="L229" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1951-11-12&quot;))) {</span>
-<span class="nc" id="L230">                                                        autoComBonus = autoComBonus.add(BigDecimal.valueOf(100));</span>
-                                                    }
-
-<span class="nc" id="L233">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(autoSemBonus));</span>
-<span class="nc" id="L234">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(autoComBonus));</span>
-                                                } while (false);
-
-<span class="nc" id="L237">                                            } catch (Exception e) {</span>
-<span class="nc" id="L238">                                                System.out.println(&quot;Erro ao exibir cotações.&quot;);</span>
-<span class="nc" id="L239">                                            }</span>
-<span class="nc" id="L240">                                            break;</span>
-
-
-                                        case 4:
-                                            try {
-<span class="nc" id="L245">                                                dashboard.exibirDashboard();</span>
-<span class="nc" id="L246">                                            } catch (Exception e) {</span>
-<span class="nc" id="L247">                                                System.out.println(&quot;Erro no dashboard.&quot;);</span>
-<span class="nc" id="L248">                                            }</span>
-<span class="nc" id="L249">                                            break;</span>
-
-                                        case 5:
-<span class="nc" id="L252">                                            int opcGestao = 0;</span>
+<span class="nc" id="L127">                                            int opcGestao = 0;</span>
                                             do {
                                                 try {
-<span class="nc" id="L255">                                                    System.out.println(&quot;1 - Deletar Seguro&quot;);</span>
-<span class="nc" id="L256">                                                    System.out.println(&quot;2 - Alterar Seguro&quot;);</span>
-<span class="nc" id="L257">                                                    System.out.println(&quot;3 - Cadastrar Seguro&quot;);</span>
-<span class="nc" id="L258">                                                    System.out.println(&quot;4 - Voltar&quot;);</span>
+<span class="nc" id="L130">                                                    System.out.println(&quot;1 - Deletar Seguro&quot;);</span>
+<span class="nc" id="L131">                                                    System.out.println(&quot;2 - Alterar Seguro&quot;);</span>
+<span class="nc" id="L132">                                                    System.out.println(&quot;3 - Cadastrar Seguro&quot;);</span>
+<span class="nc" id="L133">                                                    System.out.println(&quot;4 - Voltar&quot;);</span>
 
-<span class="nc" id="L260">                                                    opcGestao = sc.nextInt();</span>
-<span class="nc" id="L261">                                                    sc.nextLine();</span>
+<span class="nc" id="L135">                                                    opcGestao = sc.nextInt();</span>
+<span class="nc" id="L136">                                                    sc.nextLine();</span>
 
-<span class="nc bnc" id="L263" title="All 4 branches missed.">                                                    switch (opcGestao) {</span>
+<span class="nc bnc" id="L138" title="All 4 branches missed.">                                                    switch (opcGestao) {</span>
 
                                                         case 1:
                                                             try {
-<span class="nc" id="L267">                                                                System.out.println(&quot;\n=====Deletar Seguro=====\n&quot;);</span>
-<span class="nc" id="L268">                                                                System.out.println(&quot;=====Seguros Disponíveis=====\n&quot;);</span>
-<span class="nc" id="L269">                                                                seguroDAO.getAll().forEach(System.out::println);</span>
+<span class="nc" id="L142">                                                                System.out.println(&quot;\n=====Deletar Seguro=====\n&quot;);</span>
+<span class="nc" id="L143">                                                                System.out.println(&quot;=====Seguros Disponíveis=====\n&quot;);</span>
+<span class="nc" id="L144">                                                                seguroDAO.getAll().forEach(System.out::println);</span>
 
-<span class="nc" id="L271">                                                                System.out.println(&quot;ID do seguro a ser deletado: &quot;);</span>
-<span class="nc" id="L272">                                                                Long idSeguroDel = sc.nextLong();</span>
-<span class="nc" id="L273">                                                                sc.nextLine();</span>
+<span class="nc" id="L146">                                                                System.out.println(&quot;ID do seguro a ser deletado: &quot;);</span>
+<span class="nc" id="L147">                                                                Long idSeguroDel = sc.nextLong();</span>
+<span class="nc" id="L148">                                                                sc.nextLine();</span>
 
-<span class="nc" id="L275">                                                                Seguro seguroDel = seguroDAO.getById(idSeguroDel);</span>
-<span class="nc" id="L276">                                                                seguroService.validarDeleteSeguro(seguroDel);</span>
-<span class="nc" id="L277">                                                                seguroDAO.delete(seguroDel);</span>
+<span class="nc" id="L150">                                                                Seguro seguroDel = seguroDAO.getById(idSeguroDel);</span>
+<span class="nc" id="L151">                                                                seguroService.validarDeleteSeguro(seguroDel);</span>
+<span class="nc" id="L152">                                                                seguroDAO.delete(seguroDel);</span>
 
-<span class="nc" id="L279">                                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L280">                                                                System.out.println(&quot;Erro ao deletar seguro: &quot; + e.getMessage());</span>
-<span class="nc" id="L281">                                                            } catch (Exception e) {</span>
-<span class="nc" id="L282">                                                                System.out.println(&quot;Erro inesperado ao deletar seguro.&quot;);</span>
-<span class="nc" id="L283">                                                            }</span>
-<span class="nc" id="L284">                                                            break;</span>
+<span class="nc" id="L154">                                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L155">                                                                System.out.println(&quot;Erro ao deletar seguro: &quot; + e.getMessage());</span>
+<span class="nc" id="L156">                                                            } catch (Exception e) {</span>
+<span class="nc" id="L157">                                                                System.out.println(&quot;Erro inesperado ao deletar seguro.&quot;);</span>
+<span class="nc" id="L158">                                                            }</span>
+<span class="nc" id="L159">                                                            break;</span>
 
                                                         case 2:
                                                             try {
-<span class="nc" id="L288">                                                                System.out.println(&quot;=====Alterar Seguro=====\n&quot;);</span>
-<span class="nc" id="L289">                                                                System.out.println(&quot;=====Seguros Disponíveis=====\n&quot;);</span>
-<span class="nc" id="L290">                                                                seguroDAO.getAll().forEach(System.out::println);</span>
+<span class="nc" id="L163">                                                                System.out.println(&quot;=====Alterar Seguro=====\n&quot;);</span>
+<span class="nc" id="L164">                                                                System.out.println(&quot;=====Seguros Disponíveis=====\n&quot;);</span>
+<span class="nc" id="L165">                                                                seguroDAO.getAll().forEach(System.out::println);</span>
 
-<span class="nc" id="L292">                                                                System.out.println(&quot;ID do seguro a ser alterado: &quot;);</span>
-<span class="nc" id="L293">                                                                Long idSeguroAlt = sc.nextLong();</span>
-<span class="nc" id="L294">                                                                sc.nextLine();</span>
+<span class="nc" id="L167">                                                                System.out.println(&quot;ID do seguro a ser alterado: &quot;);</span>
+<span class="nc" id="L168">                                                                Long idSeguroAlt = sc.nextLong();</span>
+<span class="nc" id="L169">                                                                sc.nextLine();</span>
 
-<span class="nc" id="L296">                                                                Seguro seguroAlt = seguroDAO.getById(idSeguroAlt);</span>
+<span class="nc" id="L171">                                                                Seguro seguroAlt = seguroDAO.getById(idSeguroAlt);</span>
 
-<span class="nc" id="L298">                                                                System.out.println(&quot;Nova descrição: &quot;);</span>
-<span class="nc" id="L299">                                                                String novaDesc = sc.nextLine();</span>
+<span class="nc" id="L173">                                                                System.out.println(&quot;Nova descrição: &quot;);</span>
+<span class="nc" id="L174">                                                                String novaDesc = sc.nextLine();</span>
 
-<span class="nc" id="L301">                                                                seguroAlt.setDescricao(novaDesc);</span>
-<span class="nc" id="L302">                                                                seguroDAO.update(seguroAlt);</span>
+<span class="nc" id="L176">                                                                seguroAlt.setDescricao(novaDesc);</span>
+<span class="nc" id="L177">                                                                seguroDAO.update(seguroAlt);</span>
 
-<span class="nc" id="L304">                                                                System.out.println(&quot;Seguro alterado com sucesso!&quot;);</span>
+<span class="nc" id="L179">                                                                System.out.println(&quot;Seguro alterado com sucesso!&quot;);</span>
 
-<span class="nc" id="L306">                                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L307">                                                                System.out.println(&quot;Erro ao alterar seguro: &quot; + e.getMessage());</span>
-<span class="nc" id="L308">                                                            } catch (Exception e) {</span>
-<span class="nc" id="L309">                                                                System.out.println(&quot;Erro inesperado ao alterar seguro.&quot;);</span>
-<span class="nc" id="L310">                                                            }</span>
-<span class="nc" id="L311">                                                            break;</span>
+<span class="nc" id="L181">                                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L182">                                                                System.out.println(&quot;Erro ao alterar seguro: &quot; + e.getMessage());</span>
+<span class="nc" id="L183">                                                            } catch (Exception e) {</span>
+<span class="nc" id="L184">                                                                System.out.println(&quot;Erro inesperado ao alterar seguro.&quot;);</span>
+<span class="nc" id="L185">                                                            }</span>
+<span class="nc" id="L186">                                                            break;</span>
 
                                                         case 3:
                                                             try {
-<span class="nc" id="L315">                                                                System.out.println(&quot;=====Cadastrar Seguro=====\n&quot;);</span>
+<span class="nc" id="L190">                                                                System.out.println(&quot;=====Cadastrar Seguro=====\n&quot;);</span>
 
-<span class="nc" id="L317">                                                                System.out.println(&quot;Tipo de seguro (SEGURO_VIDA, SEGURO_AUTO, SEGURO_RESIDENCIAL): &quot;);</span>
-<span class="nc" id="L318">                                                                String tipoSeguro = sc.nextLine().toUpperCase();</span>
-<span class="nc" id="L319">                                                                TipoDeSeguroEnum tipo = TipoDeSeguroEnum.valueOf(tipoSeguro);</span>
+<span class="nc" id="L192">                                                                System.out.println(&quot;Tipo de seguro (SEGURO_VIDA, SEGURO_AUTO, SEGURO_RESIDENCIAL, SEGURO_CELULAR): &quot;);</span>
+<span class="nc" id="L193">                                                                String tipoSeguro = sc.nextLine().toUpperCase();</span>
+<span class="nc" id="L194">                                                                TipoDeSeguroEnum tipo = TipoDeSeguroEnum.valueOf(tipoSeguro);</span>
 
-<span class="nc" id="L321">                                                                System.out.println(&quot;Descrição: &quot;);</span>
-<span class="nc" id="L322">                                                                String descSeguro = sc.nextLine();</span>
+<span class="nc" id="L196">                                                                System.out.println(&quot;Descrição: &quot;);</span>
+<span class="nc" id="L197">                                                                String descSeguro = sc.nextLine();</span>
 
-<span class="nc" id="L324">                                                                System.out.println(&quot;Cobertura (somente números): &quot;);</span>
-<span class="nc" id="L325">                                                                BigDecimal cobertura = sc.nextBigDecimal();</span>
+<span class="nc" id="L199">                                                                System.out.println(&quot;Cobertura (somente números): &quot;);</span>
+<span class="nc" id="L200">                                                                BigDecimal cobertura = sc.nextBigDecimal();</span>
 
-<span class="nc" id="L327">                                                                System.out.println(&quot;Valor prêmio base (somente números): &quot;);</span>
-<span class="nc" id="L328">                                                                BigDecimal valorBase = sc.nextBigDecimal();</span>
-<span class="nc" id="L329">                                                                sc.nextLine();</span>
+<span class="nc" id="L202">                                                                System.out.println(&quot;Valor prêmio base (somente números): &quot;);</span>
+<span class="nc" id="L203">                                                                BigDecimal valorBase = sc.nextBigDecimal();</span>
+<span class="nc" id="L204">                                                                sc.nextLine();</span>
 
-<span class="nc" id="L331">                                                                Seguro novoSeguro = new Seguro(tipo, descSeguro, cobertura, valorBase);</span>
-<span class="nc" id="L332">                                                                seguroDAO.save(novoSeguro);</span>
+<span class="nc" id="L206">                                                                Seguro novoSeguro = new Seguro(tipo, descSeguro, cobertura, valorBase);</span>
+<span class="nc" id="L207">                                                                seguroDAO.save(novoSeguro);</span>
 
-<span class="nc" id="L334">                                                                System.out.println(&quot;Seguro cadastrado com sucesso!&quot;);</span>
+<span class="nc" id="L209">                                                                System.out.println(&quot;Seguro cadastrado com sucesso!&quot;);</span>
 
-<span class="nc" id="L336">                                                            } catch (IllegalArgumentException e) {</span>
-<span class="nc" id="L337">                                                                System.out.println(&quot;Tipo de seguro inválido.&quot;);</span>
-<span class="nc" id="L338">                                                                sc.nextLine();</span>
-<span class="nc" id="L339">                                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L340">                                                                System.out.println(&quot;Erro ao cadastrar seguro: &quot; + e.getMessage());</span>
-<span class="nc" id="L341">                                                            } catch (Exception e) {</span>
-<span class="nc" id="L342">                                                                System.out.println(&quot;Erro inesperado ao cadastrar seguro.&quot;);</span>
-<span class="nc" id="L343">                                                                sc.nextLine();</span>
-<span class="nc" id="L344">                                                            }</span>
+<span class="nc" id="L211">                                                            } catch (IllegalArgumentException e) {</span>
+<span class="nc" id="L212">                                                                System.out.println(&quot;Tipo de seguro inválido.&quot;);</span>
+<span class="nc" id="L213">                                                                sc.nextLine();</span>
+<span class="nc" id="L214">                                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L215">                                                                System.out.println(&quot;Erro ao cadastrar seguro: &quot; + e.getMessage());</span>
+<span class="nc" id="L216">                                                            } catch (Exception e) {</span>
+<span class="nc" id="L217">                                                                System.out.println(&quot;Erro inesperado ao cadastrar seguro.&quot;);</span>
+<span class="nc" id="L218">                                                                sc.nextLine();</span>
+<span class="nc" id="L219">                                                            }</span>
                                                             break;
                                                     }
-<span class="nc" id="L347">                                                } catch (Exception e) {</span>
-<span class="nc" id="L348">                                                    System.out.println(&quot;Erro no menu de gestão.&quot;);</span>
-<span class="nc" id="L349">                                                    sc.nextLine();</span>
-<span class="nc" id="L350">                                                    opcGestao = 0;</span>
-<span class="nc" id="L351">                                                }</span>
-<span class="nc bnc" id="L352" title="All 2 branches missed.">                                            } while (opcGestao != 4);</span>
-<span class="nc" id="L353">                                            break;</span>
+<span class="nc" id="L222">                                                } catch (Exception e) {</span>
+<span class="nc" id="L223">                                                    System.out.println(&quot;Erro no menu de gestão.&quot;);</span>
+<span class="nc" id="L224">                                                    sc.nextLine();</span>
+<span class="nc" id="L225">                                                    opcGestao = 0;</span>
+<span class="nc" id="L226">                                                }</span>
+<span class="nc bnc" id="L227" title="All 2 branches missed.">                                            } while (opcGestao != 4);</span>
+<span class="nc" id="L228">                                            break;</span>
+
+                                        case 3:
+                                            try {
+<span class="nc" id="L232">                                                System.out.println(&quot;Nome:&quot;);</span>
+<span class="nc" id="L233">                                                String nome = sc.nextLine();</span>
+
+<span class="nc" id="L235">                                                System.out.println(&quot;CPF:&quot;);</span>
+<span class="nc" id="L236">                                                String cpf = sc.next();</span>
+<span class="nc" id="L237">                                                System.out.println(&quot;Data de nascimento (DD-MM-AAAA):&quot;);</span>
+<span class="nc" id="L238">                                                LocalDate dtNasc = LocalDate.parse(sc.next(),</span>
+<span class="nc" id="L239">                                                        DateTimeFormatter.ofPattern(&quot;dd-MM-yyyy&quot;));</span>
+
+<span class="nc" id="L241">                                                cliente.setNome(nome);</span>
+<span class="nc" id="L242">                                                cliente.setCpf(cpf);</span>
+<span class="nc" id="L243">                                                cliente.setDataNascimento(dtNasc);</span>
+<span class="nc" id="L244">                                                clienteDAO.save(cliente);</span>
+
+<span class="nc" id="L246">                                                System.out.println(&quot;Cliente cadastrado com sucesso!&quot;);</span>
+<span class="nc" id="L247">                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L248">                                                System.out.println(e.getMessage());</span>
+<span class="nc" id="L249">                                            } catch (Exception e) {</span>
+<span class="nc" id="L250">                                                System.out.println(&quot;Erro inesperado.&quot;);</span>
+<span class="nc" id="L251">                                            }</span>
+<span class="nc" id="L252">                                            break;</span>
+
+                                        case 4:
+                                            try {
+<span class="nc" id="L256">                                                System.out.println(&quot;----Clientes disponiveis----\n&quot;);</span>
+<span class="nc" id="L257">                                                clienteDAO.getAll().forEach(System.out::println);</span>
+
+<span class="nc" id="L259">                                                System.out.println(&quot;ID do cliente: &quot;);</span>
+<span class="nc" id="L260">                                                Long clienteId = sc.nextLong();</span>
+
+<span class="nc" id="L262">                                                System.out.println(&quot;----Seguros disponiveis----\n&quot;);</span>
+<span class="nc" id="L263">                                                seguroDAO.getAll().forEach(System.out::println);</span>
+
+<span class="nc" id="L265">                                                System.out.println(&quot;ID do seguro: &quot;);</span>
+<span class="nc" id="L266">                                                Long seguroId = sc.nextLong();</span>
+
+<span class="nc" id="L268">                                                System.out.println(&quot;----Funcionarios Disponiveis----\n&quot;);</span>
+<span class="nc" id="L269">                                                funcionarioDAO.getAll().forEach(System.out::println);</span>
+
+<span class="nc" id="L271">                                                System.out.println(&quot;ID do funcionario: &quot;);</span>
+<span class="nc" id="L272">                                                Long funcionarioId = sc.nextLong();</span>
+
+<span class="nc" id="L274">                                                DateTimeFormatter formatter = DateTimeFormatter.ofPattern(&quot;dd-MM-yyyy&quot;);</span>
+
+<span class="nc" id="L276">                                                System.out.println(&quot;Data de inicio da apolice (DD-MM-AAAA): &quot;);</span>
+<span class="nc" id="L277">                                                LocalDate dataInicio = LocalDate.parse(sc.next(), formatter);</span>
+
+<span class="nc" id="L279">                                                System.out.println(&quot;Data de fim da apolice (DD-MM-AAAA): &quot;);</span>
+<span class="nc" id="L280">                                                LocalDate dataFim = LocalDate.parse(sc.next(), formatter);</span>
+
+<span class="nc" id="L282">                                                apolice.setCliente_id(clienteId);</span>
+<span class="nc" id="L283">                                                apolice.setFuncionario_id(funcionarioId);</span>
+<span class="nc" id="L284">                                                apolice.setSeguro_id(seguroId);</span>
+<span class="nc" id="L285">                                                apolice.setDataInicio(dataInicio);</span>
+<span class="nc" id="L286">                                                apolice.setDataFim(dataFim);</span>
+
+<span class="nc" id="L288">                                                apoliceService.registrarVenda(seguroId, clienteId, funcionarioId, dataInicio, dataFim);</span>
+
+<span class="nc" id="L290">                                                System.out.println(&quot;Apólice cadastrada com sucesso!&quot;);</span>
+<span class="nc" id="L291">                                                apoliceDAO.getAll().forEach(System.out::println);</span>
+
+<span class="nc" id="L293">                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L294">                                                System.out.println(&quot;Erro ao cadastrar apólice: &quot; + e.getMessage());</span>
+<span class="nc" id="L295">                                            } catch (Exception e) {</span>
+<span class="nc" id="L296">                                                System.out.println(&quot;Erro inesperado. Tente novamente.&quot;);</span>
+<span class="nc" id="L297">                                            }</span>
+<span class="nc" id="L298">                                            break;</span>
+
+                                        case 5:
+                                            try {
+
+<span class="nc" id="L303">                                                apoliceService.apolicesParaRenovar();</span>
+
+<span class="nc" id="L305">                                                System.out.println(&quot;\nDeseja renovar alguma apólice? (1 - Sim / 2 - Não)&quot;);</span>
+<span class="nc" id="L306">                                                int escolhaRen = sc.nextInt();</span>
+
+<span class="nc bnc" id="L308" title="All 2 branches missed.">                                                if (escolhaRen == 1) {</span>
+<span class="nc" id="L309">                                                    System.out.println(&quot;Informe o ID da apólice a renovar: &quot;);</span>
+<span class="nc" id="L310">                                                    Long idRen = sc.nextLong();</span>
+
+                                                    try {
+<span class="nc" id="L313">                                                        apoliceService.renovarApolice(idRen);</span>
+
+<span class="nc" id="L315">                                                        System.out.println(&quot;Apólice renovada com sucesso!&quot;);</span>
+<span class="nc" id="L316">                                                        System.out.println(apoliceDAO.getById(idRen).renovarDadosDaApolice());</span>
+
+<span class="nc" id="L318">                                                        System.out.println(&quot;Apólices:&quot;);</span>
+<span class="nc" id="L319">                                                        apoliceService.mostrarApolices();</span>
+
+<span class="nc" id="L321">                                                    } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L322">                                                        System.out.println(&quot;Erro ao renovar apólice: &quot; + e.getMessage());</span>
+<span class="nc" id="L323">                                                    } catch (Exception e) {</span>
+<span class="nc" id="L324">                                                        System.out.println(&quot;Erro inesperado ao renovar apólice.&quot;);</span>
+<span class="nc" id="L325">                                                    }</span>
+                                                }
+
+<span class="nc" id="L328">                                            } catch (DadosInvalidosException e) {</span>
+<span class="nc" id="L329">                                                System.out.println(&quot;Aviso: &quot; + e.getMessage());</span>
+<span class="nc" id="L330">                                            } catch (Exception e) {</span>
+<span class="nc" id="L331">                                                System.out.println(&quot;Erro ao listar apólices a vencer.&quot;);</span>
+<span class="nc" id="L332">                                            }</span>
+<span class="nc" id="L333">                                            break;</span>
 
                                         case 6:
                                             try {
-<span class="nc" id="L357">                                                apoliceDAO.getAll().forEach(System.out::println);</span>
-<span class="nc" id="L358">                                            } catch (Exception e) {</span>
-<span class="nc" id="L359">                                                System.out.println(&quot;Erro ao listar apólices.&quot;);</span>
-<span class="nc" id="L360">                                            }</span>
-<span class="nc" id="L361">                                            break;</span>
+                                                do {
+<span class="nc" id="L338">                                                    System.out.println(&quot;Visualização das cotações&quot;);</span>
+
+<span class="nc" id="L340">                                                    System.out.println(&quot;\n---- Seguro de Vida ----&quot;);</span>
+
+<span class="nc" id="L342">                                                    BigDecimal valorBaseVida = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(70));</span>
+
+<span class="nc" id="L344">                                                    BigDecimal vidaSemBonus = valorBaseVida;</span>
+<span class="nc" id="L345">                                                    BigDecimal vidaComBonus = valorBaseVida;</span>
+
+<span class="nc bnc" id="L347" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1950-05-12&quot;))) {</span>
+<span class="nc" id="L348">                                                        vidaComBonus = vidaComBonus.add(BigDecimal.valueOf(100));</span>
+                                                    }
+
+<span class="nc" id="L351">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(vidaSemBonus));</span>
+<span class="nc" id="L352">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(vidaComBonus));</span>
+
+<span class="nc" id="L354">                                                    System.out.println(&quot;\n---- Seguro Residencial ----&quot;);</span>
+
+<span class="nc" id="L356">                                                    BigDecimal valorBaseResi = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(55));</span>
+
+<span class="nc" id="L358">                                                    BigDecimal resiSemBonus = valorBaseResi;</span>
+<span class="nc" id="L359">                                                    BigDecimal resiComBonus = valorBaseResi;</span>
+
+<span class="nc bnc" id="L361" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1955-05-11&quot;))) {</span>
+<span class="nc" id="L362">                                                        resiComBonus = resiComBonus.add(BigDecimal.valueOf(100));</span>
+                                                    }
+
+<span class="nc" id="L365">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(resiSemBonus));</span>
+<span class="nc" id="L366">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(resiComBonus));</span>
+
+
+
+<span class="nc" id="L370">                                                    System.out.println(&quot;\n---- Seguro de Automóvel ----&quot;);</span>
+
+<span class="nc" id="L372">                                                    BigDecimal valorBaseAuto = cotacaoService.setTaxaPadrao(BigDecimal.valueOf(100));</span>
+
+<span class="nc" id="L374">                                                    BigDecimal autoSemBonus = valorBaseAuto;</span>
+<span class="nc" id="L375">                                                    BigDecimal autoComBonus = valorBaseAuto;</span>
+
+<span class="nc bnc" id="L377" title="All 2 branches missed.">                                                    if (cotacaoService.bonusIdade(LocalDate.parse(&quot;1951-11-12&quot;))) {</span>
+<span class="nc" id="L378">                                                        autoComBonus = autoComBonus.add(BigDecimal.valueOf(100));</span>
+                                                    }
+
+<span class="nc" id="L381">                                                    System.out.println(&quot;Valor SEM bônus: R$ &quot; + cotacaoService.taxaRisco(autoSemBonus));</span>
+<span class="nc" id="L382">                                                    System.out.println(&quot;Valor COM bônus: R$ &quot; + cotacaoService.taxaRisco(autoComBonus));</span>
+                                                } while (false);
+
+<span class="nc" id="L385">                                            } catch (Exception e) {</span>
+<span class="nc" id="L386">                                                System.out.println(&quot;Erro ao exibir cotações.&quot;);</span>
+<span class="nc" id="L387">                                            }</span>
+<span class="nc" id="L388">                                            break;</span>
 
                                         case 7:
                                             try {
-<span class="nc" id="L365">                                                clienteDAO.getAll().forEach(System.out::println);</span>
-<span class="nc" id="L366">                                            } catch (Exception e) {</span>
-<span class="nc" id="L367">                                                System.out.println(&quot;Erro ao listar clientes.&quot;);</span>
-<span class="nc" id="L368">                                            }</span>
-<span class="nc" id="L369">                                            break;</span>
+<span class="nc" id="L392">                                                apoliceDAO.getAll().forEach(System.out::println);</span>
+<span class="nc" id="L393">                                            } catch (Exception e) {</span>
+<span class="nc" id="L394">                                                System.out.println(&quot;Erro ao listar apólices.&quot;);</span>
+<span class="nc" id="L395">                                            }</span>
+<span class="nc" id="L396">                                            break;</span>
                                         case 8:
                                             try {
-
-<span class="nc" id="L373">                                                apoliceService.apolicesParaRenovar();</span>
-
-<span class="nc" id="L375">                                                System.out.println(&quot;\nDeseja renovar alguma apólice? (1 - Sim / 2 - Não)&quot;);</span>
-<span class="nc" id="L376">                                                int escolhaRen = sc.nextInt();</span>
-
-<span class="nc bnc" id="L378" title="All 2 branches missed.">                                                if (escolhaRen == 1) {</span>
-<span class="nc" id="L379">                                                    System.out.println(&quot;Informe o ID da apólice a renovar: &quot;);</span>
-<span class="nc" id="L380">                                                    Long idRen = sc.nextLong();</span>
-
-                                                    try {
-<span class="nc" id="L383">                                                        apoliceService.renovarApolice(idRen);</span>
-
-<span class="nc" id="L385">                                                        System.out.println(&quot;Apólice renovada com sucesso!&quot;);</span>
-<span class="nc" id="L386">                                                        System.out.println(apoliceDAO.getById(idRen).renovarDadosDaApolice());</span>
-
-<span class="nc" id="L388">                                                        System.out.println(&quot;Apólices:&quot;);</span>
-<span class="nc" id="L389">                                                        apoliceService.mostrarApolices();</span>
-
-<span class="nc" id="L391">                                                    } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L392">                                                        System.out.println(&quot;Erro ao renovar apólice: &quot; + e.getMessage());</span>
-<span class="nc" id="L393">                                                    } catch (Exception e) {</span>
-<span class="nc" id="L394">                                                        System.out.println(&quot;Erro inesperado ao renovar apólice.&quot;);</span>
-<span class="nc" id="L395">                                                    }</span>
-                                                }
-
-<span class="nc" id="L398">                                            } catch (DadosInvalidosException e) {</span>
-<span class="nc" id="L399">                                                System.out.println(&quot;Aviso: &quot; + e.getMessage());</span>
+<span class="nc" id="L399">                                                clienteDAO.getAll().forEach(System.out::println);</span>
 <span class="nc" id="L400">                                            } catch (Exception e) {</span>
-<span class="nc" id="L401">                                                System.out.println(&quot;Erro ao listar apólices a vencer.&quot;);</span>
+<span class="nc" id="L401">                                                System.out.println(&quot;Erro ao listar clientes.&quot;);</span>
 <span class="nc" id="L402">                                            }</span>
+<span class="nc" id="L403">                                            break;</span>
+                                        case 9:
+<span class="nc" id="L405">                                            System.out.println(&quot;Visualização de seguros&quot;);</span>
+<span class="nc" id="L406">                                            seguroDAO.getAll().forEach(System.out::println);</span>
                                             break;
                                     }
 
-<span class="nc bnc" id="L406" title="All 2 branches missed.">                                } while (opcFunc != 9);</span>
+<span class="nc bnc" id="L410" title="All 2 branches missed.">                                } while (opcFunc != 10);</span>
 
-<span class="nc" id="L408">                            } else {</span>
-<span class="nc" id="L409">                                System.out.println(&quot;Usuário ou senha inválidos.&quot;);</span>
-<span class="nc" id="L410">                                certo = false;</span>
+<span class="nc" id="L412">                            } else {</span>
+<span class="nc" id="L413">                                System.out.println(&quot;Usuário ou senha inválidos.&quot;);</span>
+<span class="nc" id="L414">                                certo = false;</span>
                             }
 
-<span class="nc" id="L413">                        } catch (Exception e) {</span>
-<span class="nc" id="L414">                            System.out.println(&quot;Erro no login.&quot;);</span>
-<span class="nc" id="L415">                            sc.nextLine();</span>
-<span class="nc" id="L416">                            certo = false;</span>
-<span class="nc" id="L417">                        }</span>
+<span class="nc" id="L417">                        } catch (Exception e) {</span>
+<span class="nc" id="L418">                            System.out.println(&quot;Erro no login.&quot;);</span>
+<span class="nc" id="L419">                            sc.nextLine();</span>
+<span class="nc" id="L420">                            certo = false;</span>
+<span class="nc" id="L421">                        }</span>
 
-<span class="nc bnc" id="L419" title="All 2 branches missed.">                    } while (!certo);</span>
-<span class="nc" id="L420">                    break;</span>
+<span class="nc bnc" id="L423" title="All 2 branches missed.">                    } while (!certo);</span>
+<span class="nc" id="L424">                    break;</span>
 
                 case 2:
-<span class="nc" id="L423">                    System.out.println(&quot;Visualização de seguros&quot;);</span>
-<span class="nc" id="L424">                    seguroDAO.getAll().forEach(System.out::println);</span>
-<span class="nc" id="L425">                    break;</span>
-
-                case 3:
-<span class="nc" id="L428">                    System.out.println(&quot;Encerrando sistema...&quot;);</span>
+<span class="nc" id="L427">                    System.out.println(&quot;Visualização de seguros&quot;);</span>
+<span class="nc" id="L428">                    seguroDAO.getAll().forEach(System.out::println);</span>
 <span class="nc" id="L429">                    break;</span>
 
+                case 3:
+<span class="nc" id="L432">                    System.out.println(&quot;Encerrando sistema...&quot;);</span>
+<span class="nc" id="L433">                    break;</span>
+
                 default:
-<span class="nc" id="L432">                    System.out.println(&quot;Opção inválida.&quot;);</span>
+<span class="nc" id="L436">                    System.out.println(&quot;Opção inválida.&quot;);</span>
             }
 
-<span class="nc bnc" id="L435" title="All 2 branches missed.">        } while (opc != 3);</span>
-<span class="nc" id="L436">    }</span>
+<span class="nc bnc" id="L439" title="All 2 branches missed.">        } while (opc != 3);</span>
+<span class="nc" id="L440">    }</span>
 }
 
 </pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>
